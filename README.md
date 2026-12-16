@@ -45,12 +45,13 @@ The pipeline uses no LLM and no paid API, so it can be deployed for free.
 - **The dataset is clean, digital, mobile-style screens**, not hand-drawn sketches. Its classes (EditText, TextButton, UpperTaskBar) are Android-style UI elements.
 - **First hand-drawn test:** handwritten text lines were detected well (confidence 0.81-0.90). However, handwritten navigation tabs were mistaken for icons, and a handwritten "button" was labeled as text.
 - **Limitation:** the validation set has only 26 images (as few as 8 per class), so scores can swing a lot between runs.
+- On photos of hand-drawn sketches, a larger inference size (640) detected more elements than 320, including the first TextButton predictions, but also more false positives. Buttons and icons are mostly misclassified, since the model was trained only on clean digital screens.
 
 ## Roadmap
 
 - [x] Train a YOLOv8n baseline and record metrics
 - [x] First test on a hand-drawn sketch
-- [ ] Build a small hand-drawn test set (5-10 sketches) and keep it untouched
+- [x] Build a small hand-drawn test set (5-10 sketches) and keep it untouched
 - [ ] Define a drawing legend (how to draw each element)
 - [ ] Label my own hand-drawn screens in Roboflow and retrain
 - [ ] Add augmentation to make training data look more like sketches
